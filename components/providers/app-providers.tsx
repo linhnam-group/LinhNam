@@ -19,8 +19,10 @@ export default function AppProviders({
     <ThemeProvider>
       <PerformanceProvider>
         <AuthProvider>
-          <NavTransitionProvider>
-            <LenisProvider>
+          {/* LenisProvider phải bọc NavTransitionProvider để overlay
+              điều khiển được Lenis (stop/start) khi chuyển trang. */}
+          <LenisProvider>
+            <NavTransitionProvider>
               <MouseProvider>
                 <AudioProvider>
                   <LoadingScreen />
@@ -28,8 +30,8 @@ export default function AppProviders({
                   {children}
                 </AudioProvider>
               </MouseProvider>
-            </LenisProvider>
-          </NavTransitionProvider>
+            </NavTransitionProvider>
+          </LenisProvider>
         </AuthProvider>
       </PerformanceProvider>
     </ThemeProvider>
